@@ -1,0 +1,426 @@
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+    integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+    crossorigin="anonymous"></script>
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="../static/css/index.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <script>
+        {% for category, message in messages %}
+        Swal.fire({
+            icon: "{{ 'success' if category == 'success' else 'error' if category == 'danger' else 'info' if category == 'info' else 'warning' }}",
+            title: "{{ message }}",
+            showConfirmButton: false,
+            timer: 2000
+        });
+        {% endfor %}
+    </script>
+    {% endif %}
+    {% endwith %}
+
+
+
+    {# NavBar copied from bootstrap and toggle section #}
+    <nav class="navbar navbar-expand-lg bg-nav sticky-top">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
+                aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+                <a class="navbar-brand txt-brand" href="#">Pay Sense</a>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#works">How it works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#methodology">Methodology</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="/predict">Predict Now</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#contact">Contact</a>
+                    </li>
+                </ul>
+
+                <a class="btn btn-outline-light" type="link" href="/logout">Logout</a>
+
+            </div>
+        </div>
+    </nav>
+
+    {# Home Banner went with carousel in bootstrap that is dark variant#}
+    <div id="carouselExampleDark" class="carousel carousel-dark slide">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1"
+                aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2"
+                aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="10000">
+                <img src="../static/img/b3.jpg" class="d-block w-100 img-h" alt="...">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5 class="head-1">Know Your Worth.</h5>
+                    <p class="para">Get a real-time salary prediction based on your skills, experience, and location.
+                    </p>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+                <img src="../static/img/b2.jpg" class="d-block w-100 img-h" alt="...">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5 class="head-1"> Negotiate with Confidence.</h5>
+                    <p class="para">Our AI-powered tool gives you the data you need to secure the salary you deserve.
+                    </p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="../static/img/bg1.jpg" class="d-block w-100 img-h" alt="...">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5 class="head">Your Salary, Predicted.</h5>
+                    <p class="para">Understand what you should be earning with a quick, accurate estimate.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    {# About #}
+    <div id="about" style="margin-top:50px; margin-bottom:30px;">
+        <h2 style="text-align:center;">About Us</h2>
+        <p style="text-align:center;">Discover benefits of using our AI </p>
+
+    </div>
+    <div class="card mb-3 mt-2" style="max-width: 100%; height: 340px; border: none;">
+        <div class="row g-0" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+            <div class="col-md-4">
+                <img src="static\img\img3.jpg" height="200" width="400" class="img-fluid rounded-start" alt="...">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <!-- <h5 class="card-title">About Us</h5> -->
+                    <h6 class="card-title">Our Mission</h6>
+                    <p class="card-text">ur mission is to empower professionals by providing them with the clear,
+                        data-driven insights they need to make confident career and financial decisions. We are
+                        committed to demystifying the job market and promoting greater transparency and fairness in
+                        compensation.
+                    </p>
+                    <h6 class="card-title">Our Vision</h6>
+                    <p class="card-text">ur mission is to empower professionals by providing them with the clear,
+                        data-driven insights they need to make confident career and financial decisions. We are
+                        committed to demystifying the job market and promoting greater transparency and fairness in
+                        compensation.
+                    </p>
+                    <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {# Feature Section #}
+    <div id="features" style="margin-top:50px; margin-bottom:30px;">
+        <h2 style="text-align:center;">Why Choose PaySense</h2>
+        <p style="text-align:center;">Discover benefits of using our AI </p>
+
+    </div>
+
+
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        <div class="col">
+            <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                <img src="static\img\icon.png"
+                    style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                    class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Card title</h5>
+                    <p class="card-text">This is a longer card with supporting text below as a natural lead-in to
+                        additional content. This content is a little bit longer.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                <img src="static\img\img1.jpg"
+                    style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                    class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Card title</h5>
+                    <p class="card-text">This is a longer card with supporting text below as a natural lead-in to
+                        additional content. This content is a little bit longer.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                <img src="static\img\img6.jpg"
+                    style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                    class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Card title</h5>
+                    <p class="card-text">This is a longer card with supporting text below as a natural lead-in to
+                        additional content.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                <img src="static\img\img5.jpg"
+                    style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                    class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Card title</h5>
+                    <p class="card-text">This is a longer card with supporting text below as a natural lead-in to
+                        additional content. This content is a little bit longer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    {# How it works #}
+
+    <div id="works" style="margin-top:50px; margin-bottom:30px;">
+        <h2 style="text-align:center;">How It Works</h2>
+        <p style="text-align:center;">Discover benefits of using our AI </p>
+    </div>
+
+    <div class="card mb-3" style="max-width: 100%;">
+        <div class="row g-0">
+
+            <div class="col-md-8" style="border:4px solid #89db92;background-color: antiquewhite;">
+                <div class="card-body">
+                    <h5 class="card-title">Step 1: Data Acquisition and Cleaning </h5>
+                    <p class="card-text">The first step involves gathering data from various sources, such as job
+                        listings and salary surveys. This raw data, which includes information like job titles,
+                        experience, and location, is then cleaned to remove errors, fill in missing information, and
+                        ensure it's in a usable format for analysis.</p>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Step 2: Feature Engineering & Selection</h5>
+                    <p class="card-text">Next, the data is refined. Feature engineering transforms raw data into
+                        meaningful variables. For example, a job title might be converted into a numerical category.
+                        Feature selection then identifies which of these variables are most relevant for predicting
+                        salary, allowing the model to focus on the most important factors.</p>
+
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Step 3: Model Training & Validation</h5>
+                    <p class="card-text">A machine learning model, such as linear regression or a neural network, is
+                        then trained using the prepared data. The model learns the relationships between the features
+                        and the salaries. To ensure its accuracy, the model is validated on a separate set of data it
+                        has never seen before.</p>
+
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Step 4: Prediction & Deployment</h5>
+                    <p class="card-text">Finally, the trained model is used to predict a salary. When new data is
+                        provided, the model uses its learned patterns to calculate an estimated salary. The model is
+                        then deployed to make it accessible to users, typically as a web service or an application.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <img src="static\img\icon3.png" class="img-fluid rounded-start" alt="...">
+            </div>
+        </div>
+    </div>
+
+
+
+    {#Methodology #}
+    <div style="margin-left: 20px;margin-right: 20px;">
+
+        <div id="methodology" style="margin-top:50px; margin-bottom:30px;">
+            <h2 style="text-align:center;">METHODOLOGY</h2>
+            <p style="text-align:center;">Discover benefits of using our AI </p>
+
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-4 g-4" style="margin-bottom: 20px;">
+            <div class="col">
+                <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                    <img src="static\img\icon.png"
+                        style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Understand Your Worth</h5>
+                        <p class="card-text">This tool provides a data-driven estimate of your market salary. It helps
+                            with career growth and negotiation by providing clear, informed insights.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                    <img src="static\img\img1.jpg"
+                        style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Experience is Key</h5>
+                        <p class="card-text">The number of years in your field is a major predictor. Our model uses this
+                            to understand your professional growth and value over time.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                    <img src="static\img\img6.jpg"
+                        style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Education Matters</h5>
+                        <p class="card-text">Your academic background is a critical factor. The model uses your
+                            education level and field of study to refine the salary forecast.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                    <img src="static\img\img5.jpg"
+                        style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Location's Impact</h5>
+                        <p class="card-text">Where you work makes a significant difference. The model accounts for
+                            geographic data, as salaries vary widely between regions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-4 g-4">
+            <div class="col">
+                <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                    <img src="static\img\sal-icon.png"
+                        style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Industry and Skills</h5>
+                        <p class="card-text">Specific industries and in-demand skills influence pay. Our algorithm
+                            considers your industry and skills to tailor the prediction to your profile.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                    <img src="static\img\sal-icon1.png"
+                        style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">The Model Explained</h5>
+                        <p class="card-text">Our engine uses a robust machine learning algorithm. It processes data to
+                            identify complex patterns that simple averages cannot capture.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                    <img src="static\img\img6.jpg"
+                        style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Data-Driven Decisions</h5>
+                        <p class="card-text">Empower yourself with information. By understanding your market value, you
+                            can confidently negotiate for raises and make informed career decisions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="height: 100%; border:4px solid #89db92; background-color: antiquewhite;">
+                    <img src="static\img\img5.jpg"
+                        style="width:80px;height: 80px;margin-left: auto;margin-right: auto;margin-top: 20px;"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Your Privacy Is Protected</h5>
+                        <p class="card-text">We handle all data securely. Your personal information remains confidential
+                            while providing you with a valuable and accurate prediction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {#Contact #}
+
+    <div>
+        <div>
+            <div id="contact" style="margin-top:50px; margin-bottom:30px;">
+                <h2 style="text-align:center;">Contact US</h2>
+                <p style="text-align:center;">Get in Touch with US </p>
+            </div>
+        </div>
+        <div class="card text-center"
+            style="height: auto; width: auto; border: 4px solid #89db92; background-color: antiquewhite;">
+            <div class="card-header" style="background-color: antiquewhite;">
+                Contact Us
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Get in Touch</h5>
+                <p class="card-text">We would love to hear from you!</p>
+                <a href="mailto:email@example.com" class="btn btn-primary"
+                    style="background-color: #89db92; border-color: #89db92; color: #fff;">Send an Email</a>
+            </div>
+            <div class="card-footer text-body-secondary" style="background-color: antiquewhite;">
+                Available Mon-Fri, 9am-5pm
+            </div>
+        </div>
+    </div>
+
+
+
+    {#Footer #}
+    <div>
+        <footer class="" bg-nav text-center text-lg-start">
+            <div classs="" text-center p-3" style="background-color:#020202;color: rgb(244, 245, 247);">2025 PAySense.
+                All
+                rights reserved</div>
+        </footer>
+    </div>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

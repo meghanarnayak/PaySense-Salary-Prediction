@@ -1,0 +1,46 @@
+
+To proceed with flask
+(salary-env) D:\Salary-Prediction>pip install flask
+
+Go to app.py
+see the code create class and object and def
+
+# import (Flask==classname)
+from flask import Flask,render_template
+
+# creating object for Flask class that is app
+app=Flask(__name__)
+
+@app.route('/') #end point
+def index():
+    return render_template('index.html')
+
+give this (salary-env) D:\Salary-Prediction>python app.py 
+
+
+
+if __name__=='__main__':
+    app.run(debug=True,port=4500)  #bydefault the port will 5000
+
+Go to Bootstrap
+
+click DOCS in introduction scroll
+copy the cdn link and paste in top of index.html
+
+goto components ->navbar->copy tha navigatiion that is toggle
+goto components ->carousel->carousel choose home banner that dark variant  (for high quality images goto pexel.com and search for datascience )  static make foldr name img and paste the images
+goto components ->card->search horizontal card paste it and do changes in the content section asking gemini
+
+
+Login page
+bootstrap->introduction->boiler template that is second code of introduction 
+bootstrap->form->overview->first code  and do styling 
+
+app.py 
+copy the code from basic app.py and copy the databse code and (register login logout route) and in (main) too 
+goto-> command prompt ->pip install flask_sqlalchemy , pip install flask_login
+
+login register index page
+copy the code from basic login page from body that is sweet alert and paste right after body tag in 3 pages 
+
+give the name in the login and register form in the place of input

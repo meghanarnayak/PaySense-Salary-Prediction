@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="../static/css/index.css" rel="stylesheet" type="text/css" />
+</head>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<body>
+
+    <!-- cdn link of sweetalert fetched from the installation and link -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- font awesome link -->
+    <script src="https://kit.fontawesome.com/acdf160af3.js" crossorigin="anonymous"></script>
+    
+    <!-- Jinja template -->
+    {% if prediction%}
+
+    <!-- fetched form sweetalert ->reciepe gallery->Custom HTML description and buttons with ARIA labels -->
+    <script>
+        Swal.fire({
+            title: "<strong>Prediction Result</strong>",
+            icon: "info",
+            html: `
+            <p>Your Predicted Salary is:<strong> Rs/-{{ prediction }}</strong>
+            <p>Note: This is a estimated value and may vary based on various factor.</p>    
+  `,
+            showCloseButton: true,
+            showCancelButton: true,
+            focusConfirm: false,
+            confirmButtonText: `
+    <i class="fa fa-thumbs-up"></i> Great!
+  `,
+            confirmButtonAriaLabel: "Thumbs up, great!",
+            cancelButtonText: `
+    <i class="fa fa-thumbs-down"></i>
+  `,
+            cancelButtonAriaLabel: "Thumbs down"
+        });
+
+
+    </script>
+
+
+    {% endif %}
+
+
+
+
+
+    {# NavBar copied from bootstrap and toggle section #}
+    <nav class="navbar navbar-expand-lg bg-nav sticky-top">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
+                aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+                <a class="navbar-brand txt-brand" href="#">Pay Sense</a>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="/#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="/#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="/#works">How it works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="/#methodology">Methodology</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#">Predict Now</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="/#contact">Contact</a>
+                    </li>
+                </ul>
+                <a class="btn btn-outline-light" type="link" href="/logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+
+    {#Prediction Banner#}
+    <div class="card" style="border: none; border-radius: 5px;">
+        <img src="..\static\img\img2.jpg" style="width: auto; height: 700px;" class="" alt="...">
+        <div class="card-img-overlay">
+            <h2 class="card-title" style="text-align: center;">Your Predicted Salary</h2>
+            <p class="card-text" style="text-align: center;">Based on your data, your predicted salary is competitive
+                for your role and experience level.</p>
+        </div>
+    </div>
+
+    {# Prediction Form#}
+    <div>
+        <div>
+            <div class="container mt-5 mb-5"
+                style="max-width: 700px;border:2px solid #cce8b7;border-radius:10px;padding:20px;">
+                <h2 style="text-align:center;">Salary Prediction Form</h2>
+                <p style="text-align:center;">Fill Out the below form to personalize the Prediction </p>
+
+                <form action="/predict" method="post">
+
+                    <div class="form-floating mb-3">
+                        <input type="number" name="age" class="form-control" id="floatingInput"
+                            placeholder="Enter Your Age">
+                        <label for="floatingInput">Age</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <select class="form-select" name="gender" id="floatingSelect"
+                            aria-label="Floating label select example">
+                            <option selected>Selec your Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <label for="floatingSelect">Your Gender</label>
+                    </div>
+                    <div class="form-floating">
+                        <select name="education" class="form-select" id="floatingSelect"
+                            aria-label="Floating label select example">
+                            <option selected>Select Education Level</option>
+                            <option value="Bachelor's Degree">Bachelor's Degree</option>
+                            <option value="High school">High school</option>
+                            <option value="Master's Degree">Master's Degree</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                        <label for="floatingSelect">Works with selects</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <select class="form-select" name="job_title" id="job_title_select">
+                            <option value="">Select your Job Title</option>
+                            <option value="Software Engineer">Software Engineer</option>
+                            <option value="Data Analyst">Data Analyst</option>
+                            <option value="Senior Manager">Senior Manager</option>
+                            <option value="Sales Associate">Sales Associate</option>
+                            <option value="Director">Director</option>
+                            <option value="Marketing Analyst">Marketing Analyst</option>
+                            <option value="Product Manager">Product Manager</option>
+                            <option value="Sales Manager">Sales Manager</option>
+                            <option value="Marketing Coordinator">Marketing Coordinator</option>
+                            <option value="Senior Scientist">Senior Scientist</option>
+                            <option value="Software Developer">Software Developer</option>
+                            <option value="HR Manager">HR Manager</option>
+                            <option value="Financial Analyst">Financial Analyst</option>
+                            <option value="Project Manager">Project Manager</option>
+                            <option value="Customer Service Rep">Customer Service Rep</option>
+                            <option value="Operations Manager">Operations Manager</option>
+                            <option value="Marketing Manager">Marketing Manager</option>
+                            <option value="Senior Engineer">Senior Engineer</option>
+                            <option value="Data Entry Clerk">Data Entry Clerk</option>
+                            <option value="Sales Director">Sales Director</option>
+                            <option value="Business Analyst">Business Analyst</option>
+                            <option value="VP of Operations">VP of Operations</option>
+                            <option value="IT Support">IT Support</option>
+                            <option value="Recruiter">Recruiter</option>
+                            <option value="Financial Manager">Financial Manager</option>
+                            <option value="Social Media Specialist">Social Media Specialist</option>
+                            <option value="Software Manager">Software Manager</option>
+                            <option value="Junior Developer">Junior Developer</option>
+                            <option value="Senior Consultant">Senior Consultant</option>
+                            <option value="Product Designer">Product Designer</option>
+                            <option value="CEO">CEO</option>
+                            <option value="Accountant">Accountant</option>
+                            <option value="Data Scientist">Data Scientist</option>
+                            <option value="Marketing Specialist">Marketing Specialist</option>
+                            <option value="Technical Writer">Technical Writer</option>
+                            <option value="HR Generalist">HR Generalist</option>
+                            <option value="Project Engineer">Project Engineer</option>
+                            <option value="Customer Success Rep">Customer Success Rep</option>
+                            <option value="Sales Executive">Sales Executive</option>
+                            <option value="UX Designer">UX Designer</option>
+                            <option value="Operations Director">Operations Director</option>
+                            <option value="Network Engineer">Network Engineer</option>
+                            <option value="Administrative Assistant">Administrative Assistant</option>
+                        </select>
+                        <label for="job_title_select">Your Job Title</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="number" name="experience" class="form-control" id="floatingInput"
+                            placeholder="Enter Your Age">
+                        <label for="floatingInput">Your Experience</label>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button class="btn" style="background-color: #235347;color: white;" type="submit">Get
+                            Prediction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+    {#Contact #}
+
+    <div>
+        <div>
+            <div id="contact" style="margin-top:50px; margin-bottom:30px;">
+                <h2 style="text-align:center;">Contact US</h2>
+                <p style="text-align:center;">Get in Touch with US </p>
+            </div>
+        </div>
+        <div class="card text-center"
+            style="height: auto; width: auto; border: 4px solid #89db92; background-color: antiquewhite;">
+            <div class="card-header" style="background-color: antiquewhite;">
+                Contact Us
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Get in Touch</h5>
+                <p class="card-text">We would love to hear from you!</p>
+                <a href="mailto:email@example.com" class="btn btn-primary"
+                    style="background-color: #89db92; border-color: #89db92; color: #fff;">Send an Email</a>
+            </div>
+            <div class="card-footer text-body-secondary" style="background-color: antiquewhite;">
+                Available Mon-Fri, 9am-5pm
+            </div>
+        </div>
+    </div>
+
+    {#Footer #}
+    <div>
+        <footer class="" bg-nav text-center text-lg-start">
+            <div classs="" text-center p-3" style="background-color:#020202;color: rgb(244, 245, 247);">2025
+                PAySense.
+                All
+                rights reserved</div>
+        </footer>
+    </div>
+</body>
+
+</html>
